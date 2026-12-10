@@ -21,3 +21,5 @@ dependencies = [
 
 [tool.setuptools.packages.find]
 include = ["src*"]
+[tool.poetry]
+package-mode = false
