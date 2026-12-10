@@ -1,0 +1,21 @@
+
+{
+  "rbi_fame_booklet.pdf": {
+    "title": "Financial Awareness Messages (FAME)",
+    "source_url": "https://www.rbi.org.in/commonman/images/FAME%20Booklet%20second%20edition/FAME%20Booklet%20English/FAME30072020.pdf",
+    "publisher": "Reserve Bank of India",
+    "category": "personal_finance",
+    "jurisdiction": "IN",
+    "publication_date": "2020-07",
+    "last_verified": "2026-12-10"
+  },
+  "sebi_financial_education_booklet.pdf": {
+    "title": "Financial Education Booklet",
+    "source_url": "https://investor.sebi.gov.in/pdf/downloadable-documents/Financial%20Education%20Booklet%20-%20English.pdf",
+    "publisher": "Securities and Exchange Board of India",
+    "category": "personal_finance",
+    "jurisdiction": "IN",
+    "publication_date": null,
+    "last_verified": "2026-12-10"
+  }
+}
