@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "ai-finance-assistant"
 version = "0.1.0"
 description = "Multi-agent AI Finance Assistant"
-requires-python = ">=3.12"
+requires-python = ">=3.12,<4.0"
 
 dependencies = [
     "langgraph==1.2.19",
