@@ -267,7 +267,7 @@ with portfolio_tab:
             ],
             num_rows="dynamic",
             hide_index=True,
-            width="stretch"
+            width="stretch",
             column_config={
                 "symbol": st.column_config.TextColumn(
                     "Symbol",
