@@ -1,3 +1,4 @@
+
 from functools import lru_cache
 
 from qdrant_client import QdrantClient
@@ -9,8 +10,9 @@ from src.config import get_settings
 def get_qdrant_client() -> QdrantClient:
     settings = get_settings()
 
-    client = QdrantClient(
-        url=settings.qdrant_url
-    )
+    # Use embedded in-memory Qdrant for cloud deployment.
+    if settings.qdrant_url == ":memory:":
+        return QdrantClient(location=":memory:")
 
-    return client
+    # Use the existing Qdrant server for local development.
+    return QdrantClient(url=settings.qdrant_url)

@@ -13,6 +13,7 @@ from src.agents.goal_planning import calculate_goal_scenarios
 from src.agents.portfolio_analysis import analyze_portfolio
 from src.data.market_data import get_market_snapshot
 from src.workflow.graph import build_graph
+from src.rag.pipeline import ingest_knowledge_base
 
 
 # --------------------------------------------------
@@ -29,7 +30,19 @@ st.title("💹 AI Finance Assistant")
 st.caption(
     "Democratizing Financial Literacy Through Intelligent Conversational AI"
 )
+# --------------------------------------------------
+# Knowledge base initialization
+# --------------------------------------------------
 
+@st.cache_resource
+def initialize_knowledge_base():
+    return ingest_knowledge_base(
+        directory=PROJECT_ROOT / "data" / "knowledge_base",
+        default_jurisdiction="IN",
+    )
+
+
+knowledge_base_status = initialize_knowledge_base()
 
 # --------------------------------------------------
 # Workflow
