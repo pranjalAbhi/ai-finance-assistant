@@ -20,19 +20,20 @@ class Settings:
     embedding_dimension: int
 
 
-def _get_config_value(name: str) -> str | None:
-    # Prefer local environment variables and .env.
-    value = os.getenv(name)
-    if value is not None:
-        return value
 
-    # Fall back to Streamlit Cloud Secrets.
+def _get_config_value(name: str) -> str | None:
+    # Prefer Streamlit Cloud Secrets when running in Streamlit.
     try:
         import streamlit as st
         value = st.secrets.get(name)
-        return str(value) if value is not None else None
+        if value is not None:
+            return str(value)
     except StreamlitSecretNotFoundError:
-        return None
+        pass
+
+    # Fall back to environment variables for local development.
+    return os.getenv(name)
+
 
 
 def get_settings() -> Settings:
