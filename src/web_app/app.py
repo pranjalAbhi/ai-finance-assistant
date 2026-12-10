@@ -1,10 +1,17 @@
 
+import sys
+from pathlib import Path
 import uuid
-from src.agents.goal_planning import calculate_goal_scenarios
-from src.data.market_data import get_market_snapshot
-import streamlit as st
-from src.agents.portfolio_analysis import analyze_portfolio
 
+# Add project root to Python import path
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT))
+
+import streamlit as st
+
+from src.agents.goal_planning import calculate_goal_scenarios
+from src.agents.portfolio_analysis import analyze_portfolio
+from src.data.market_data import get_market_snapshot
 from src.workflow.graph import build_graph
 
 
