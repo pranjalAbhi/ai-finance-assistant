@@ -21,7 +21,7 @@ class MarketIntent(BaseModel):
         "US",
         "UK",
         "GLOBAL",
-    ] = "IN"
+    ] | None = None
 
 
 def market_analysis_handler(
@@ -57,9 +57,18 @@ def market_analysis_handler(
     exchange suffix. The data adapter adds .NS.
 
     Do not invent instruments.
-    For a broad Indian market overview, NIFTY 50 and SENSEX
-    may be used.
-    If the intended market is unclear, return no symbols.
+   For a broad Indian market overview, NIFTY 50 and SENSEX
+may be used.
+
+Determine the market region from the requested instrument:
+- NVIDIA, Apple, Microsoft and other US-listed companies -> US
+- Indian-listed companies -> IN
+- UK-listed companies -> UK
+
+Use the user's default market region only when the
+instrument's market cannot otherwise be determined.
+
+If the intended market is unclear, return no symbols.
 
     User's default market region:
     {user_context.get("market_region", "IN")}
@@ -88,8 +97,9 @@ def market_analysis_handler(
         }
 
     region = (
-        user_context.get("market_region")
-        or intent.market_region
+        intent.market_region
+        or user_context.get("market_region")
+        or "IN"
     )
 
     symbols = list(dict.fromkeys(intent.symbols))[:5]
