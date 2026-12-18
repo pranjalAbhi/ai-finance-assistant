@@ -49,5 +49,5 @@ def test_get_llm_uses_google_generative_ai(monkeypatch):
         "model": "gemini-3.8-flash",
         "api_key": "test-google-key",
         "request_timeout": 60,
-        "retries": 2,
+        "retries": 6,
     }

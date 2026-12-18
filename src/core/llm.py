@@ -20,5 +20,5 @@ def get_llm() -> ChatGoogleGenerativeAI:
         model=settings.gemini_model,
         api_key=settings.google_api_key,
         request_timeout=60,
-        retries=2,
+        retries=6,
     )
