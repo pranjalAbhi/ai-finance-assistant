@@ -12,8 +12,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 @dataclass(frozen=True)
 class Settings:
-    google_api_key: str
-    gemini_model: str
+    xai_api_key: str
+    grok_model: str
     qdrant_url: str
     qdrant_collection: str
     embedding_model: str
@@ -40,8 +40,8 @@ def get_settings() -> Settings:
     load_dotenv(PROJECT_ROOT / ".env")
 
     required_variables = [
-        "GOOGLE_API_KEY",
-        "GEMINI_MODEL",
+        "XAI_API_KEY",
+        "GROK_MODEL",
         "QDRANT_URL",
         "QDRANT_COLLECTION",
         "EMBEDDING_MODEL",
@@ -76,8 +76,8 @@ def get_settings() -> Settings:
         )
 
     return Settings(
-        google_api_key=values["GOOGLE_API_KEY"],
-        gemini_model=values["GEMINI_MODEL"],
+        xai_api_key=values["XAI_API_KEY"],
+        grok_model=values["GROK_MODEL"],
         qdrant_url=values["QDRANT_URL"],
         qdrant_collection=values["QDRANT_COLLECTION"],
         embedding_model=values["EMBEDDING_MODEL"],

@@ -52,7 +52,7 @@ def tax_education_handler(
 
     supplied_tax_year = user_context.get("tax_year")
 
-    # Step 1: Identify tax jurisdiction using Gemini
+    # Step 1: Identify tax jurisdiction using Grok
     # when the user context does not already contain it.
     try:
         if supplied_jurisdiction:

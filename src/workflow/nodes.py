@@ -77,7 +77,7 @@ def router_node(state: FinanceState) -> dict:
     }
 
     print(f"Router received: {query}")
-    print("Invoking Gemini for intent classification...", flush=True)
+    print("Invoking Grok for intent classification...", flush=True)
 
     router_llm = get_llm().with_structured_output(
         RouteDecision,
@@ -141,7 +141,7 @@ def router_node(state: FinanceState) -> dict:
         decision = router_llm.invoke(prompt)
 
     except Exception:
-        logger.exception("Gemini routing failed")
+        logger.exception("Grok routing failed")
 
         return {
             "route_action": "clarify",

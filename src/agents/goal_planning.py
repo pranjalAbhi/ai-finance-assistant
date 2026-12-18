@@ -132,7 +132,7 @@ def goal_planning_handler(
     user_context = state.get("user_context", {})
     supplied_goal = user_context.get("goal", {}) or {}
 
-    # Step 1: Extract financial goal inputs using Gemini.
+    # Step 1: Extract financial goal inputs using Grok.
     extraction_prompt = f"""
     Extract explicit financial goal inputs from the user request.
 
@@ -264,7 +264,7 @@ def goal_planning_handler(
         ],
     }
 
-    # Step 3: Gemini explains the computed projections.
+    # Step 3: Grok explains the computed projections.
     prompt = f"""
     You are a financial goal-planning education assistant.
 

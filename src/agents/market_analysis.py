@@ -34,7 +34,7 @@ def market_analysis_handler(
 
     print("Market Analysis Agent received:", query)
 
-    # Step 1: Extract market instruments using Gemini.
+    # Step 1: Extract market instruments using Grok.
     extraction_prompt = f"""
     Extract the financial instruments or market indices
     that the user wants to analyze.
@@ -152,7 +152,7 @@ If the intended market is unclear, return no symbols.
             "error": "All market data requests failed.",
         }
 
-    # Step 3: Ask Gemini to interpret retrieved data.
+    # Step 3: Ask Grok to interpret retrieved data.
     prompt = f"""
     You are a financial market education assistant.
 

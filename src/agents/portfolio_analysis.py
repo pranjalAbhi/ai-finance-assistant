@@ -204,7 +204,7 @@ def portfolio_analysis_handler(
             "error": str(exc),
         }
 
-    # Step 2: Prepare structured context for Gemini.
+    # Step 2: Prepare structured context for Grok.
     portfolio_context = json.dumps(
         metrics,
         indent=2,
@@ -238,10 +238,10 @@ def portfolio_analysis_handler(
     Provide a structured, readable explanation.
     """
 
-    # Step 3: Gemini interpretation.
+    # Step 3: Grok interpretation.
     try:
         print(
-            "Sending portfolio metrics to Gemini...",
+            "Sending portfolio metrics to Grok...",
             flush=True,
         )
 
@@ -256,10 +256,10 @@ def portfolio_analysis_handler(
         status = "success"
         error = None
 
-        print("Gemini portfolio analysis completed.", flush=True)
+        print("Grok portfolio analysis completed.", flush=True)
 
     except Exception as exc:
-        logger.exception("Gemini portfolio interpretation failed")
+        logger.exception("Grok portfolio interpretation failed")
 
         # Deterministic fallback.
         content = (

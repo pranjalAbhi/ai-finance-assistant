@@ -4,10 +4,10 @@ import src.config as config
 import src.core.llm as llm
 
 
-def test_get_settings_uses_google_model_configuration(monkeypatch):
+def test_get_settings_uses_xai_model_configuration(monkeypatch):
     values = {
-        "GOOGLE_API_KEY": "test-google-key",
-        "GEMINI_MODEL": "gemini-3.8-flash",
+        "XAI_API_KEY": "test-xai-key",
+        "GROK_MODEL": "grok-4.7",
         "QDRANT_URL": ":memory:",
         "QDRANT_COLLECTION": "financial_knowledge",
         "EMBEDDING_MODEL": "BAAI/bge-small-en-v1.5",
@@ -17,26 +17,26 @@ def test_get_settings_uses_google_model_configuration(monkeypatch):
 
     settings = config.get_settings()
 
-    assert settings.google_api_key == "test-google-key"
-    assert settings.gemini_model == "gemini-3.8-flash"
+    assert settings.xai_api_key == "test-xai-key"
+    assert settings.grok_model == "grok-4.7"
 
 
-def test_get_llm_uses_google_generative_ai(monkeypatch):
+def test_get_llm_uses_grok(monkeypatch):
     settings = SimpleNamespace(
-        google_api_key="test-google-key",
-        gemini_model="gemini-3.8-flash",
+        xai_api_key="test-xai-key",
+        grok_model="grok-4.7",
     )
     arguments = {}
 
-    def fake_chat_google_generative_ai(**kwargs):
+    def fake_chat_xai(**kwargs):
         arguments.update(kwargs)
         return object()
 
     monkeypatch.setattr(llm, "get_settings", lambda: settings)
     monkeypatch.setattr(
         llm,
-        "ChatGoogleGenerativeAI",
-        fake_chat_google_generative_ai,
+        "ChatXAI",
+        fake_chat_xai,
     )
     llm.get_llm.cache_clear()
 
@@ -46,8 +46,8 @@ def test_get_llm_uses_google_generative_ai(monkeypatch):
         llm.get_llm.cache_clear()
 
     assert arguments == {
-        "model": "gemini-3.8-flash",
-        "api_key": "test-google-key",
-        "request_timeout": 60,
-        "retries": 6,
+        "model": "grok-4.7",
+        "api_key": "test-xai-key",
+        "timeout": 60,
+        "max_retries": 6,
     }

@@ -1,24 +1,24 @@
 
 from functools import lru_cache
 
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_xai import ChatXAI
 
 from src.config import get_settings
 
 
 @lru_cache(maxsize=1)
-def get_llm() -> ChatGoogleGenerativeAI:
+def get_llm() -> ChatXAI:
     """
-    Return the shared Gemini model instance.
+    Return the shared Grok model instance.
 
     All agents, the router and synthesizer use this client.
     """
 
     settings = get_settings()
 
-    return ChatGoogleGenerativeAI(
-        model=settings.gemini_model,
-        api_key=settings.google_api_key,
-        request_timeout=60,
-        retries=6,
+    return ChatXAI(
+        model=settings.grok_model,
+        api_key=settings.xai_api_key,
+        timeout=60,
+        max_retries=6,
     )
