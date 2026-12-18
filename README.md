@@ -2,7 +2,7 @@
 
 Phinny is an AI-powered multi-agent finance assistant designed to make financial information more accessible through specialized AI agents, financial data integrations, and retrieval-augmented generation (RAG).
 
-Built with **Python, LangGraph, LangChain, OpenAI, Qdrant, FastEmbed, Yahoo Finance, and Streamlit**, Phinny coordinates specialized agents for financial education, portfolio analysis, market analysis, financial goal planning, financial news synthesis, and tax education.
+Built with **Python, LangGraph, LangChain, Google Gemini, Qdrant, FastEmbed, Yahoo Finance, and Streamlit**, Phinny coordinates specialized agents for financial education, portfolio analysis, market analysis, financial goal planning, financial news synthesis, and tax education.
 
 **Live Demo:** https://ai-finance-assistant-multi-agent.streamlit.app/  
 **Source Code:** https://github.com/pranjalAbhi/ai-finance-assistant
@@ -29,7 +29,7 @@ Phinny uses a layered architecture:
 2. **Orchestration layer:** LangGraph router and workflow.
 3. **Agent execution layer:** Specialized financial agents.
 4. **Data and knowledge layer:** Yahoo Finance, Google News RSS, Qdrant, and financial documents.
-5. **LLM layer:** Shared OpenAI model client used for routing, extraction, interpretation, and synthesis.
+5. **LLM layer:** Shared Google Gemini model client used for routing, extraction, interpretation, and synthesis.
 
 ### High-level architecture
 
@@ -89,7 +89,7 @@ flowchart TB
     SYN --> FINAL["Final Response and Sources"]
     FINAL --> UI
 
-    LLM["Shared OpenAI LLM Client"] -.-> ROUTER
+    LLM["Shared Gemini LLM Client"] -.-> ROUTER
     LLM -.-> A1
     LLM -.-> A2
     LLM -.-> A3
@@ -374,7 +374,7 @@ flowchart TD
         SEARCH["Qdrant Similarity Search"]
         FILTER["Relevance and Metadata Filters"]
         CONTEXT["Retrieved Knowledge"]
-        LLM["OpenAI LLM"]
+        LLM["Google Gemini LLM"]
         ANSWER["Grounded Answer and Sources"]
 
         QUERY --> QEMBED
@@ -644,7 +644,7 @@ The Goals tab exposes the 6%, 8%, and 10% illustrative return scenarios.
 | Python 3.12+ | Application language |
 | LangGraph | Multi-agent orchestration and workflow execution |
 | LangChain | LLM integration |
-| OpenAI | Routing, extraction, interpretation, and synthesis |
+| Google Gemini | Routing, extraction, interpretation, and synthesis |
 | Qdrant | Vector database |
 | FastEmbed | Text embedding generation |
 | `BAAI/bge-small-en-v1.5` | Default embedding model |
@@ -717,7 +717,7 @@ ai-finance-assistant/
 ### Prerequisites
 
 - Python 3.12 or later
-- OpenAI API key
+- Google AI API key
 - Qdrant server for local persistent vector storage, or an in-memory Qdrant configuration
 
 ### Step 1: Clone the repository
@@ -759,8 +759,8 @@ pip install -e ".[dev]"
 Create a `.env` file in the project root.
 
 ```env
-OPENAI_API_KEY=your_openai_api_key
-OPENAI_MODEL=your_supported_openai_model
+GOOGLE_API_KEY=your_google_api_key
+GEMINI_MODEL=gemini-3.8-flash
 
 QDRANT_URL=http://localhost:6333
 QDRANT_COLLECTION=financial_knowledge
@@ -813,8 +813,8 @@ https://ai-finance-assistant-multi-agent.streamlit.app/
 Example secrets configuration:
 
 ```toml
-OPENAI_API_KEY = "your_openai_api_key"
-OPENAI_MODEL = "your_supported_openai_model"
+GOOGLE_API_KEY = "your_google_api_key"
+GEMINI_MODEL = "gemini-3.8-flash"
 
 QDRANT_URL = ":memory:"
 QDRANT_COLLECTION = "financial_knowledge"

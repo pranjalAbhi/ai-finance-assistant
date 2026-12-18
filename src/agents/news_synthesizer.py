@@ -69,7 +69,7 @@ def news_synthesizer_handler(
             "retrieved_at": article["published_at"] or "",
         })
 
-    # Step 3: Summarize headlines with GPT-5.
+    # Step 3: Summarize headlines with Gemini.
     prompt = f"""
     You are a financial news synthesizer.
 

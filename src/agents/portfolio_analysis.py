@@ -204,7 +204,7 @@ def portfolio_analysis_handler(
             "error": str(exc),
         }
 
-    # Step 2: Prepare structured context for GPT-5.
+    # Step 2: Prepare structured context for Gemini.
     portfolio_context = json.dumps(
         metrics,
         indent=2,
@@ -238,10 +238,10 @@ def portfolio_analysis_handler(
     Provide a structured, readable explanation.
     """
 
-    # Step 3: GPT-5 interpretation.
+    # Step 3: Gemini interpretation.
     try:
         print(
-            "Sending portfolio metrics to GPT-5...",
+            "Sending portfolio metrics to Gemini...",
             flush=True,
         )
 
@@ -256,10 +256,10 @@ def portfolio_analysis_handler(
         status = "success"
         error = None
 
-        print("GPT-5 portfolio analysis completed.", flush=True)
+        print("Gemini portfolio analysis completed.", flush=True)
 
     except Exception as exc:
-        logger.exception("GPT-5 portfolio interpretation failed")
+        logger.exception("Gemini portfolio interpretation failed")
 
         # Deterministic fallback.
         content = (
