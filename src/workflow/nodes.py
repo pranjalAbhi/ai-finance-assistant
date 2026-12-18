@@ -81,7 +81,7 @@ def router_node(state: FinanceState) -> dict:
 
     router_llm = get_llm().with_structured_output(
         RouteDecision,
-        method="json_schema",
+        method="function_calling",
     )
 
     prompt = f"""
