@@ -2,6 +2,14 @@ from types import SimpleNamespace
 
 import src.config as config
 import src.core.llm as llm
+from src.workflow.nodes import RouteDecision
+
+
+def test_route_decision_schema_requires_all_fields_and_forbids_extras():
+    schema = RouteDecision.model_json_schema()
+
+    assert set(schema["required"]) == set(schema["properties"])
+    assert schema["additionalProperties"] is False
 
 
 def test_get_settings_uses_xai_model_configuration(monkeypatch):

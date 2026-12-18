@@ -11,7 +11,7 @@ import json
 import logging
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from src.core.llm import get_llm
 
@@ -28,11 +28,13 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 class RouteDecision(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     action: Literal[
         "execute",
         "clarify",
         "out_of_scope",
-    ]
+    ] = Field(description="The routing outcome.")
 
     selected_agents: list[
         Literal[
@@ -43,9 +45,11 @@ class RouteDecision(BaseModel):
             "news_synthesizer",
             "tax_education",
         ]
-    ] = Field(default_factory=list)
+    ] = Field(description="Selected specialist agents, or an empty list.")
 
-    clarification_question: str | None = None
+    clarification_question: str | None = Field(
+        description="A question to ask when action is clarify; otherwise null."
+    )
 
 
 
@@ -129,6 +133,9 @@ def router_node(state: FinanceState) -> dict:
     - Do not select unsupported agents.
     - Do not execute financial transactions.
     - Only classify intent. Do not answer the user.
+    - Always include every response field. Use an empty selected_agents
+      list when no specialist is needed and null for clarification_question
+      unless action is clarify.
 
     Available user context:
     {json.dumps(routing_context, indent=2)}
